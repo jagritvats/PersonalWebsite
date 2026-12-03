@@ -62,7 +62,8 @@ the VM at https://jagritvats.com/ — see [deploy/README.md](deploy/README.md). 
 The papers are in `_data/research.js`, grouped by area, newest first. To add one: archive it on Zenodo,
 add an entry with its **concept** DOI (the one that always resolves to the latest version), the version,
 date, a one-line `result` that says only what the paper certifies, a short summary and the code link,
-then set `updated` to today. Link-preview card: `images/og/research.png` (`npm run og -- --all` redraws it).
+then set `updated` to today. Entries with `featured: true` (keep it to four) are also listed in the
+Research section of the homepage, after Writing. Link-preview card: `images/og/research.png` (`npm run og -- --all` redraws it).
 
 The page is built at `/research/` like any other. `scripts/research-site.sh` then copies it into
 `_research/` as the root of the subdomain, next to the shared CSS, JS, fonts and icons it links from

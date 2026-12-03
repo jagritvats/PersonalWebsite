@@ -4,7 +4,6 @@
 			    A page served from another host (research.jagritvats.com) sets siteHome to the main site's absolute URL. #}
 			{%- set isHome = page.url == "/" %}
 			{%- set home = "" if isHome else (siteHome or "/") %}
-			{%- set inResearch = page.url.startsWith("/research/") %}
 			{%- set inWriting = page.url.startsWith("/writing/") %}
 			{%- set showWriting = collections.posts.length or inWriting %}
 			<div class="site-header__inner">
@@ -13,7 +12,6 @@
 					<ul>
 						<li><a href="{{ home }}#work">Work</a></li>
 						<li><a href="{{ home }}#projects">Projects</a></li>
-						<li><a href="https://research.jagritvats.com/"{% if inResearch %} aria-current="page"{% endif %}>Research</a></li>
 						{%- if showWriting %}
 						<li><a href="{{ '#writing' if isHome else home + 'writing/' }}"{% if inWriting %} aria-current="{{ 'page' if page.url == '/writing/' else 'true' }}"{% endif %}>Writing</a></li>
 						{%- endif %}
