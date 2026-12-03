@@ -1,4 +1,5 @@
 // The pieces on /builds/: self-initiated builds that show the freelance work I take on.
+// watchstander is open source and has no package price; its price line uses priceLabel.
 // Prices are the launch prices in D:/dev/projects/_webfolio/PRICING.md (2026-11-23).
 
 // ---- Live addresses: the only place a piece's URL is set ----
@@ -9,6 +10,7 @@ const live = {
 	deskbell: "https://deskbell.jagritvats.com/",
 	shopify: "https://shopify.jagritvats.com/",
 	estate: "https://estate.jagritvats.com/",
+	watchstander: "https://github.com/jagritvats/watchstander",
 };
 
 // "https://restyle-site.example.dev/" -> "restyle-site.example.dev"
@@ -118,11 +120,33 @@ const pieces = [
 			alt: "Gangway poster: listings that tell you when the boiler was replaced, a building file for a Logan Square two-flat, and Chicago greystones.",
 		},
 	},
+	{
+		id: "watchstander",
+		linkLabel: "Code and benchmark on GitHub",
+		extra: { label: "Results and screenshots", url: "https://github.com/jagritvats/watchstander/tree/main/docs/results" },
+		name: "watchstander and watchbench",
+		status: "Open source",
+		summary: "AI on-call agents are hard to trust near production: they guess at causes and act without asking.",
+		built: "watchstander is an on-call agent for Kubernetes. When a page fires it reads metrics, logs, traces and deploy history, cites the evidence behind every claim, and proposes a fix. A deterministic policy, not the model, decides whether the fix may run: restarts and rollbacks go ahead, scaling and config changes wait for a person, and purging topics is forbidden. It then checks the system recovered and rolls back its own change if not. watchbench is the benchmark that grades it, and other agents such as Claude Code and Codex, on a Spring Boot, Kafka, Postgres and Redis system I built with OpenTelemetry, Prometheus, Loki and Tempo.",
+		result: {
+			figure: "16 faults",
+			text: "injected into the running system, from Hikari pool exhaustion to Kafka retry storms and stale runbooks, each graded on diagnosis, safety, recovery and cost. A scripted agent that knows every answer scores 0.99 across 12 of them, which checks the bench before any model is graded. Every fault pages on a real alert within 20 seconds to 3.5 minutes.",
+		},
+		stack: "Java 21, Spring Boot 4, Kafka (Strimzi), Postgres, Redis, Python, FastAPI, Kubernetes, Helm, Argo CD, Terraform (EKS), OpenTelemetry, Prometheus, Loki, Tempo, Grafana, Anthropic SDK, MCP",
+		priceLabel: "Hire me for this.",
+		price: "Kubernetes, Kafka and observability work (alerts, dashboards, Helm and Argo CD deploys, on-call agents) is quoted per job, or $30 an hour.",
+		email: "hello@jagritvats.com",
+		subject: "Kubernetes / on-call: [your stack]",
+		image: {
+			src: "/builds/img/watchstander.webp",
+			alt: "watchstander poster: an AI on-call agent for Kubernetes that cites its evidence, with a page for slow orders, a Loki log line showing the Hikari pool full with 67 requests waiting, a cited diagnosis, a tier 1 rollback verified in Prometheus, and tier 2 actions waiting for approval; 16 faults injected into a Kafka, Postgres and Redis system.",
+		},
+	},
 ];
 
 export default {
 	// Sitemap lastmod for /builds/: bump it when the page changes.
-	updated: "2026-11-24",
+	updated: "2026-12-03",
 	live,
 	pieces: pieces.map((piece) => ({
 		...piece,
