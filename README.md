@@ -26,6 +26,7 @@ the VM at https://jagritvats.com/ — see [deploy/README.md](deploy/README.md). 
 | `_includes/layouts/` | Layouts for the writing pages (`base.njk`) and posts (`post.njk`). |
 | `writing/` | Posts, one Markdown file each, plus the `/writing/` index. |
 | `builds/`, `builds.css` | `/builds/`, the client-work page (linked from the footer, not the nav). Posters are WebP in `builds/img/`. |
+| `research/`, `research.css`, `_data/research.js` | The research page: preprints and pre-registrations with their Zenodo DOIs and code. Served at https://research.jagritvats.com/ (and built at `/research/`). |
 | `_data/clientBuilds.js` | The pieces on `/builds/`: copy, prices, contact addresses, and the `live` block with each piece's URL (`null` shows "Deploying"). |
 | `style.css` | The site's styles and colour tokens. |
 | `writing.css` | Extra styles for the writing pages: long-form type, code blocks. |
@@ -55,6 +56,24 @@ the VM at https://jagritvats.com/ — see [deploy/README.md](deploy/README.md). 
   leaves the address readable.
 - Pull requests run `.github/workflows/check.yml`: it builds the site and the image, runs the
   image and checks status codes, headers, the 404 page and Markdown negotiation.
+
+## Research (research.jagritvats.com)
+
+The papers are in `_data/research.js`, grouped by area, newest first. To add one: archive it on Zenodo,
+add an entry with its **concept** DOI (the one that always resolves to the latest version), the version,
+date, a one-line `result` that says only what the paper certifies, a short summary and the code link,
+then set `updated` to today. Link-preview card: `images/og/research.png` (`npm run og -- --all` redraws it).
+
+The page is built at `/research/` like any other. `scripts/research-site.sh` then copies it into
+`_research/` as the root of the subdomain, next to the shared CSS, JS, fonts and icons it links from
+`/`. Links from the research page back to the main site are absolute: the page sets `siteHome`, which
+the header and footer partials use instead of `/`.
+
+The subdomain is a second Cloudflare Pages project on this repo, set up once in the dashboard:
+Workers & Pages → Create → Pages → Connect to Git → this repo, project name `jagritvats-research`,
+production branch `main`, build command `npm run build:research`, output directory `_research`.
+Then Custom domains → add `research.jagritvats.com` (the zone is on Cloudflare, so it creates the
+CNAME itself). After that every push to `main` rebuilds both projects.
 
 ## Updating the profile
 

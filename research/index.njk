@@ -1,0 +1,131 @@
+---
+eleventyExcludeFromCollections: true
+permalink: /research/
+---
+{#- research.jagritvats.com. Built here at /research/ and deployed on its own to the subdomain
+    (see scripts/research-site.sh). The entries are in _data/research.js.
+    Links back to the main site are absolute (siteHome), because on the subdomain "/" is this page. -#}
+{%- set siteHome = site.url + "/" -%}
+{%- set pageTitle = "Research: preprints, certified bounds and pre-registrations" -%}
+{%- set ogImage = site.url + "/images/og/research.png" -%}
+{%- set ogImageAlt = "Research by Jagrit Vats: preprints and pre-registrations, each archived on Zenodo with its code." -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{{ pageTitle }} | {{ profile.name }}</title>
+		<meta name="description" content="{{ research.description }}" />
+		<meta name="author" content="{{ profile.name }}" />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+		<link rel="canonical" href="{{ research.url }}" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="{{ site.name }}" />
+		<meta property="og:locale" content="{{ site.locale }}" />
+		<meta property="og:title" content="Research by {{ profile.name }}" />
+		<meta property="og:description" content="{{ research.description }}" />
+		<meta property="og:url" content="{{ research.url }}" />
+		<meta property="og:image" content="{{ ogImage }}" />
+		<meta property="og:image:alt" content="{{ ogImageAlt }}" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Research by {{ profile.name }}" />
+		<meta name="twitter:description" content="{{ research.description }}" />
+		<meta name="twitter:image" content="{{ ogImage }}" />
+		<meta name="twitter:image:alt" content="{{ ogImageAlt }}" />
+
+{% include "partials/head-assets.njk" %}
+		<link rel="stylesheet" href="{{ '/research.css' | versioned }}" />
+
+		<script type="application/ld+json">
+{{ research | researchJsonLd(profile, site) | safe }}
+		</script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+
+{% include "partials/site-header.njk" %}
+
+		<main id="main">
+			<header class="research-head" id="top">
+				<h1 class="research-head__title">Research</h1>
+				<p class="hero__lead">Preprints, certified bounds and pre-registered analyses.</p>
+				<p class="hero__summary">
+					I'm a backend engineer, and I do independent research on the side: certified bounds in
+					combinatorics, optimisation and quantum information, the consistency of LLM agent memory,
+					and blind analyses of Gaia DR4. Every item below is archived on Zenodo with a DOI, and
+					the code and certificates behind it are public, so each claim can be checked.
+				</p>
+				<ul class="research-head__ids">
+					<li><a href="https://orcid.org/{{ research.orcid }}" rel="me">ORCID {{ research.orcid }}</a></li>
+					<li><a href="https://github.com/jagritvats" rel="me">GitHub</a></li>
+					<li><a href="{{ siteHome }}">About me</a></li>
+				</ul>
+				<nav class="research-toc" aria-label="Research areas">
+					<ul>
+						{%- for group in research.groups %}
+						<li><a href="#{{ group.id }}">{{ group.title }}</a> <span>{{ group.entries.length }}</span></li>
+						{%- endfor %}
+					</ul>
+				</nav>
+			</header>
+			{%- for group in research.groups %}
+
+			<section class="section" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+				<div class="section__head">
+					<h2 class="section__title" id="{{ group.id }}-title">{{ group.title }}</h2>
+					{%- if group.intro %}
+					<p class="research-group__intro">{{ group.intro }}</p>
+					{%- endif %}
+				</div>
+				<ol class="papers">
+					{%- for entry in group.entries %}
+					<li class="paper">
+						<article aria-labelledby="{{ group.id }}-{{ loop.index }}">
+							<p class="paper__meta">
+								<span class="paper__kind">{{ entry.kind }}</span>
+								<time datetime="{{ entry.date }}">{{ entry.date | readableDate }}</time>
+								<span>Version {{ entry.version }}</span>
+							</p>
+							<h3 class="paper__title" id="{{ group.id }}-{{ loop.index }}">{{ entry.title }}</h3>
+							{%- if entry.result %}
+							<p class="paper__result"><span class="paper__figure">{{ entry.result | safe }}</span> {{ entry.resultNote | safe }}</p>
+							{%- endif %}
+							<p class="paper__summary">{{ entry.summary }}</p>
+							<p class="paper__links">
+								<a href="{{ entry.doi }}">Zenodo <span class="paper__doi">doi:{{ entry.doi | replace("https://doi.org/", "") }}</span></a>
+								{%- if entry.code %}
+								<a href="{{ entry.code }}">Code on GitHub</a>
+								{%- endif %}
+								{%- if entry.extra %}
+								<a href="{{ entry.extra.url }}">{{ entry.extra.label }}</a>
+								{%- endif %}
+							</p>
+						</article>
+					</li>
+					{%- endfor %}
+				</ol>
+			</section>
+			{%- endfor %}
+
+			<section class="section research-note" aria-labelledby="note-title">
+				<div class="section__head">
+					<h2 class="section__title" id="note-title">About these papers</h2>
+				</div>
+				<p>
+					These are preprints and pre-registrations, and none of them has been peer reviewed yet. Zenodo DOIs point to the
+					latest version of each record. If you find a mistake, or want to talk about any of
+					this, write to <!--email_off--><a href="mailto:hello@jagritvats.com">hello@jagritvats.com</a><!--/email_off-->.
+				</p>
+				<p class="research-note__updated">Last updated <time datetime="{{ research.updated }}">{{ research.updated | readableDate }}</time>.</p>
+			</section>
+		</main>
+
+{% include "partials/site-footer.njk" %}
+
+		<script src="{{ '/script.js' | versioned }}" defer></script>
+	</body>
+</html>

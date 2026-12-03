@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+permalink: /research/404.html
+title: Page not found
+description: There's no page at this address.
+noindex: true
+eleventyExcludeFromCollections: true
+siteHome: https://jagritvats.com/
+---
+{#- The 404 page of research.jagritvats.com (Cloudflare Pages serves /404.html for any missing path).
+    siteHome makes the header and footer link back to the main site. -#}
+			<div class="not-found" id="top">
+				<p class="not-found__code">404</p>
+				<h1 class="not-found__title">No paper at this address</h1>
+				<p class="not-found__lead">
+					Every preprint and pre-registration is listed on the research page, each with its
+					Zenodo DOI and code.
+				</p>
+				<p class="not-found__links">
+					<a class="button" href="https://research.jagritvats.com/">All research</a>
+					<a href="https://jagritvats.com/">jagritvats.com</a>
+				</p>
+			</div>
