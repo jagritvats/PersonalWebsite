@@ -100,7 +100,7 @@ const pages = [
 	{
 		slug: "research",
 		kicker: "Research",
-		host: "research.jagritvats.com",
+		host: "jagritvats.com/research",
 		title: "Preprints, certified bounds and pre-registrations",
 		description:
 			"Combinatorics, optimisation and quantum information, LLM agent memory and blind Gaia DR4 analyses. Each one on Zenodo, with its code.",

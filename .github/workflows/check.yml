@@ -29,7 +29,7 @@ jobs:
       - name: Assemble research.jagritvats.com
         run: |
           bash scripts/research-site.sh
-          for f in index.html 404.html robots.txt sitemap.xml style.css research.css script.js fonts/archivo-var.woff2; do
+          for f in index.html 404.html robots.txt style.css research.css script.js fonts/archivo-var.woff2; do
             [ -f "_research/$f" ] || { echo "::error::_research/$f missing"; exit 1; }
           done
           grep -q 'href="https://jagritvats.com/#work"' _research/index.html || { echo "::error::research header should link to the main site"; exit 1; }

@@ -7,7 +7,7 @@ noindex: true
 eleventyExcludeFromCollections: true
 siteHome: https://jagritvats.com/
 ---
-{#- The 404 page of research.jagritvats.com (Cloudflare Pages serves /404.html for any missing path).
+{#- The 404 page for missing paths under /research/ and on research.jagritvats.com (Cloudflare Pages serves the nearest 404.html).
     siteHome makes the header and footer link back to the main site. -#}
 			<div class="not-found" id="top">
 				<p class="not-found__code">404</p>
@@ -17,7 +17,7 @@ siteHome: https://jagritvats.com/
 					Zenodo DOI and code.
 				</p>
 				<p class="not-found__links">
-					<a class="button" href="https://research.jagritvats.com/">All research</a>
+					<a class="button" href="{{ research.url }}">All research</a>
 					<a href="https://jagritvats.com/">jagritvats.com</a>
 				</p>
 			</div>

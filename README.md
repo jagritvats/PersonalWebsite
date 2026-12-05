@@ -57,20 +57,21 @@ the VM at https://jagritvats.com/ — see [deploy/README.md](deploy/README.md). 
 - Pull requests run `.github/workflows/check.yml`: it builds the site and the image, runs the
   image and checks status codes, headers, the 404 page and Markdown negotiation.
 
-## Research (research.jagritvats.com)
+## Research (/research/)
 
 The papers are in `_data/research.js`, grouped by area, newest first. To add one: archive it on Zenodo,
 add an entry with its **concept** DOI (the one that always resolves to the latest version), the version,
 date, a one-line `result` that says only what the paper certifies, a short summary and the code link,
-then set `updated` to today. Entries with `featured: true` (keep it to four) are also listed in the
-Research section of the homepage, after Writing. Link-preview card: `images/og/research.png` (`npm run og -- --all` redraws it).
+then set `updated` to today. The entry with `featured: true` (keep it to one, now DeltaWAL) is previewed
+in the Research section of the homepage, after Writing, which links to the full list. Link-preview card: `images/og/research.png` (`npm run og -- --all` redraws it).
 
-The page is built at `/research/` like any other. `scripts/research-site.sh` then copies it into
-`_research/` as the root of the subdomain, next to the shared CSS, JS, fonts and icons it links from
+The page is built and served at `jagritvats.com/research/` like any other, and that is its canonical
+URL, so it works with nothing else set up. Optionally it is also mirrored at `research.jagritvats.com`:
+`scripts/research-site.sh` copies it into `_research/` as the root of the subdomain, next to the shared CSS, JS, fonts and icons it links from
 `/`. Links from the research page back to the main site are absolute: the page sets `siteHome`, which
 the header and footer partials use instead of `/`.
 
-The subdomain is a second Cloudflare Pages project on this repo, set up once in the dashboard:
+The mirror is a second Cloudflare Pages project on this repo, set up once in the dashboard:
 Workers & Pages → Create → Pages → Connect to Git → this repo, project name `jagritvats-research`,
 production branch `main`, build command `npm run build:research`, output directory `_research`.
 Then Custom domains → add `research.jagritvats.com` (the zone is on Cloudflare, so it creates the

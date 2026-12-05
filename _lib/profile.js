@@ -393,7 +393,7 @@ export function readableDate(date) {
 	return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
-// ---- research.jagritvats.com: a CollectionPage of the papers in _data/research.js ----
+// ---- /research/: a CollectionPage of the papers in _data/research.js ----
 export function researchJsonLd(r, p, site) {
 	const author = {
 		"@type": "Person",

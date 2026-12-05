@@ -13,6 +13,10 @@ eleventyImport:
 		<lastmod>{{ [profile.updated].concat(postDates) | latestDate }}</lastmod>
 	</url>
 	<url>
+		<loc>{{ research.url }}</loc>
+		<lastmod>{{ research.updated }}</lastmod>
+	</url>
+	<url>
 		<loc>{{ site.url }}/builds/</loc>
 		<lastmod>{{ clientBuilds.updated }}</lastmod>
 	</url>

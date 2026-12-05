@@ -1,18 +1,18 @@
-// research.jagritvats.com (also built at /research/): preprints, pre-registrations and their code.
+// jagritvats.com/research/ (also served on its own at research.jagritvats.com): preprints, pre-registrations and their code.
 //
 // Every entry is archived on Zenodo. `doi` is the concept DOI, which always resolves to the latest
 // version; `version` and `date` describe the version current when the entry was last edited.
 // `result` is the one-line headline shown in the box: keep it to what the paper states and certifies.
 // `result` and `resultNote` are HTML (for <sub> and <sup>); everything else is plain text.
 // Groups appear in this order, and entries within a group newest first.
-// `featured: true` entries are also listed in the Research section of the homepage (keep it to four).
+// The `featured: true` entry is previewed in the Research section of the homepage (keep it to one).
 
 const doi = (id) => `https://doi.org/10.5281/zenodo.${id}`;
 const gh = (repo) => `https://github.com/jagritvats/${repo}`;
 
 export default {
 	title: "Research",
-	url: "https://research.jagritvats.com/",
+	url: "https://jagritvats.com/research/", // canonical; research.jagritvats.com is a mirror
 	description:
 		"Preprints and pre-registrations by Jagrit Vats: certified bounds in combinatorics, optimisation and quantum information, consistency failures in LLM agent memory, and blind Gaia DR4 analyses. Each one is archived on Zenodo with its code on GitHub.",
 	orcid: "0009-0007-6256-031X",
@@ -60,7 +60,6 @@ export default {
 					summary:
 						"Proves the 4×4 case of the Caragea–Lee conjecture (and, by Jacobi complementarity, minors of order at least N − 4) by combining flag-dependent prime-ideal lifting with a new partition bound and a Möbius coordinate formula in the normal basis, which reduce the problem to an exact finite computation on the divisors of 2310. Also settles further orders, including N = 357, 483, 777 and 1590.",
 					doi: doi(24661801),
-					featured: true,
 					code: gh("caragea-lee-dft-4x4"),
 				},
 				{
@@ -74,7 +73,6 @@ export default {
 					summary:
 						"Exact algebraic upper bounds from the symmetry of the 600-cell (H₄) and the icosahedron (H₃) over ℚ(√5), with a unit-norm transfer and averaging over common rotations. The K_G(3) bound improves the 1.4546 of Designolle et al. (2023) and pushes the critical visibility of the two-qubit Werner state under projective measurements above 0.69.",
 					doi: doi(24625351),
-					featured: true,
 					code: gh("grothendieck-coxeter-bounds"),
 				},
 				{
@@ -101,7 +99,6 @@ export default {
 					summary:
 						"Explicit balanced monotone Boolean functions, built by single-variable fixing and edge-gap injection on AG(2,3), that raise the lower bound on Friedgut and Kalai's Fourier Entropy–Influence constant. Certified with exact rational Walsh–Hadamard transforms and 100-digit interval arithmetic, with a Lean 4 formalisation.",
 					doi: doi(24602033),
-					featured: true,
 					code: gh("fei-c71-record"),
 					extra: {
 						label: "Listed in the optimization constants repository (C71a)",
@@ -125,6 +122,7 @@ export default {
 					summary:
 						"Agent memories that extract facts behind a message broker answer from superseded facts while an update is in flight, and stores that update in place lose the earlier value. The paper formalises both failures, measures them on LongMemEval-S, and proposes DeltaWAL: a write-ahead log with monotonic epochs whose relevance-gated tail is merged with stored facts at read time, while writes still acknowledge in milliseconds.",
 					doi: doi(24446418),
+					featured: true,
 					code: gh("deltawal"),
 					extra: {
 						label: "Blog post",
@@ -147,7 +145,6 @@ export default {
 					summary:
 						"A blind test of Newtonian against MOND-like gravity with wide binary stars, using a per-system hierarchical forward model. Plan v6 was frozen on 28 November 2026, before the DR4 release, together with the DR3 and DR4 configurations and the full analysis code.",
 					doi: doi(24696304),
-					featured: true,
 					code: gh("wideprior-prereg-v6"),
 					extra: { label: "Plan v5", url: doi(24697101) },
 				},

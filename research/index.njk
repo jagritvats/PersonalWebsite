@@ -2,8 +2,8 @@
 eleventyExcludeFromCollections: true
 permalink: /research/
 ---
-{#- research.jagritvats.com. Built here at /research/ and deployed on its own to the subdomain
-    (see scripts/research-site.sh). The entries are in _data/research.js.
+{#- jagritvats.com/research/, the canonical page. The same build is also deployed on its own as the
+    optional mirror research.jagritvats.com (see scripts/research-site.sh). The entries are in _data/research.js.
     Links back to the main site are absolute (siteHome), because on the subdomain "/" is this page. -#}
 {%- set siteHome = site.url + "/" -%}
 {%- set pageTitle = "Research: preprints, certified bounds and pre-registrations" -%}

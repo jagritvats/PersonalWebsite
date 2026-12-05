@@ -579,7 +579,7 @@
 				<div class="section__head">
 					<h2 class="section__title" id="research-title">Research</h2>
 				</div>
-				{#- The featured entries from _data/research.js. The full list is on research.jagritvats.com. #}
+				{#- A preview: the featured entry from _data/research.js. The full list is at /research/. #}
 				<ul class="more__list">
 					{%- for group in research.groups %}
 					{%- for entry in group.entries %}
@@ -600,7 +600,7 @@
 					{%- endfor %}
 					{%- endfor %}
 				</ul>
-				<p class="earlier"><a href="{{ research.url }}">All research</a>: preprints and pre-registrations, each archived on Zenodo with its code.</p>
+				<p class="earlier"><a href="/research/">All research</a>: preprints and pre-registrations, each archived on Zenodo with its code.</p>
 			</section>
 
 			<section class="section" id="tools" aria-labelledby="tools-title">
