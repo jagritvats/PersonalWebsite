@@ -1,18 +1,19 @@
 		<header class="site-header{% if collections.posts.length or page.url.startsWith('/writing/') %} site-header--long{% endif %}">
 			{#- Shared by the homepage and the writing pages. On the homepage the links are in-page anchors.
-			    The Writing link (and the --long header that makes room for it) only appears once a post is published. #}
+			    The Writing link (and the --long header that makes room for it) only appears once a post is published.
+			    A page served from another host (research.jagritvats.com) sets siteHome to the main site's absolute URL. #}
 			{%- set isHome = page.url == "/" %}
-			{%- set home = "" if isHome else "/" %}
+			{%- set home = "" if isHome else (siteHome or "/") %}
 			{%- set inWriting = page.url.startsWith("/writing/") %}
 			{%- set showWriting = collections.posts.length or inWriting %}
 			<div class="site-header__inner">
-				<a href="{{ '#top' if isHome else '/' }}" class="site-header__name">{{ profile.name }}</a>
+				<a href="{{ '#top' if isHome else (siteHome or '/') }}" class="site-header__name">{{ profile.name }}</a>
 				<nav class="site-nav" aria-label="{{ 'Sections' if isHome else 'Site' }}">
 					<ul>
 						<li><a href="{{ home }}#work">Work</a></li>
 						<li><a href="{{ home }}#projects">Projects</a></li>
 						{%- if showWriting %}
-						<li><a href="{{ '#writing' if isHome else '/writing/' }}"{% if inWriting %} aria-current="{{ 'page' if page.url == '/writing/' else 'true' }}"{% endif %}>Writing</a></li>
+						<li><a href="{{ '#writing' if isHome else home + 'writing/' }}"{% if inWriting %} aria-current="{{ 'page' if page.url == '/writing/' else 'true' }}"{% endif %}>Writing</a></li>
 						{%- endif %}
 						<li><a href="{{ home }}#contact">Contact</a></li>
 					</ul>

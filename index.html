@@ -575,6 +575,34 @@
 			</section>
 {%- endif %}
 
+			<section class="section" id="research" aria-labelledby="research-title">
+				<div class="section__head">
+					<h2 class="section__title" id="research-title">Research</h2>
+				</div>
+				{#- A preview: the featured entry from _data/research.js. The full list is at /research/. #}
+				<ul class="more__list">
+					{%- for group in research.groups %}
+					{%- for entry in group.entries %}
+					{%- if entry.featured %}
+					<li class="more__item">
+						<h3 class="more__name"><a href="{{ entry.doi }}">{{ entry.title }}</a></h3>
+						<p class="more__meta">{{ entry.kind }}, <time datetime="{{ entry.date }}">{{ entry.date | readableDate }}</time></p>
+						{%- if entry.result %}
+						<p>{{ entry.result | safe }}: {{ entry.resultNote | safe }}.</p>
+						{%- else %}
+						<p>{{ entry.summary }}</p>
+						{%- endif %}
+						{%- if entry.code %}
+						<p class="more__links"><a href="{{ entry.code }}">Code on GitHub</a></p>
+						{%- endif %}
+					</li>
+					{%- endif %}
+					{%- endfor %}
+					{%- endfor %}
+				</ul>
+				<p class="earlier"><a href="/research/">All research</a>: preprints and pre-registrations, each archived on Zenodo with its code.</p>
+			</section>
+
 			<section class="section" id="tools" aria-labelledby="tools-title">
 				<div class="section__head">
 					<h2 class="section__title" id="tools-title">Tools</h2>

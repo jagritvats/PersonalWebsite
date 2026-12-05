@@ -30,6 +30,7 @@ export default function (eleventyConfig) {
 		"style.css",
 		"writing.css",
 		"builds.css",
+		"research.css",
 		"builds/img",
 		"script.js",
 		"favicon.ico",
@@ -90,7 +91,8 @@ export default function (eleventyConfig) {
 			/<a\b([^>]*\bhref="https?:\/\/[^"]+"[^>]*)>([\s\S]*?)<\/a>/gi,
 			(match, attrs, inner) => {
 				if (/\btarget=/i.test(attrs)) return match;
-				if (/\bhref="https?:\/\/jagritvats\.com(?:\/|"|#|\?)/i.test(attrs)) return match;
+				// The site itself, including research.jagritvats.com (built from this repo), stays in the tab.
+				if (/\bhref="https?:\/\/(?:research\.)?jagritvats\.com(?:\/|"|#|\?)/i.test(attrs)) return match;
 				let nextAttrs = `${attrs} target="_blank"`;
 				if (/\brel="([^"]*)"/i.test(nextAttrs)) {
 					nextAttrs = nextAttrs.replace(/\brel="([^"]*)"/i, (_, rel) => {
@@ -145,6 +147,9 @@ export default function (eleventyConfig) {
 	);
 	eleventyConfig.addFilter("postJsonLd", (post, p, site) =>
 		profile.jsonForScript(profile.postJsonLd(post, p, site), "\t\t\t"),
+	);
+	eleventyConfig.addFilter("researchJsonLd", (research, p, site) =>
+		profile.jsonForScript(profile.researchJsonLd(research, p, site), "\t\t\t"),
 	);
 	// Newest of a list of dates (strings or Date objects), as YYYY-MM-DD.
 	eleventyConfig.addFilter("latestDate", (dates) => {

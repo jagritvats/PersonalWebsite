@@ -26,6 +26,14 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
 
+      - name: Assemble research.jagritvats.com
+        run: |
+          bash scripts/research-site.sh
+          for f in index.html 404.html robots.txt style.css research.css script.js fonts/archivo-var.woff2; do
+            [ -f "_research/$f" ] || { echo "::error::_research/$f missing"; exit 1; }
+          done
+          grep -q 'href="https://jagritvats.com/#work"' _research/index.html || { echo "::error::research header should link to the main site"; exit 1; }
+
       - name: Build the image
         run: docker build -f deploy/Dockerfile -t site:check .
 
@@ -38,7 +46,7 @@ jobs:
           status() { curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$1"; }
           header() { curl -sI "http://localhost:8080$1" | tr -d '\r' | grep -i "^$2:" ; }
 
-          for path in / /writing/ /llms.txt /resume.json /sitemap.xml /site.webmanifest /images/og.png; do
+          for path in / /writing/ /research/ /llms.txt /resume.json /sitemap.xml /site.webmanifest /images/og.png; do
             [ "$(status "$path")" = 200 ] || fail "$path did not return 200"
           done
           [ "$(status /no-such-page)" = 404 ] || fail "missing page did not return 404"

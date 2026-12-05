@@ -392,3 +392,43 @@ export function readableDate(date) {
 	const d = new Date(date);
 	return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
+
+// ---- /research/: a CollectionPage of the papers in _data/research.js ----
+export function researchJsonLd(r, p, site) {
+	const author = {
+		"@type": "Person",
+		"@id": `${p.url}#person`,
+		name: p.name,
+		url: p.url,
+		sameAs: [`https://orcid.org/${r.orcid}`, ...p.profiles.map((link) => link.url)],
+	};
+	const items = r.groups.flatMap((group) =>
+		group.entries.map((e) => ({
+			"@type": "ScholarlyArticle",
+			headline: e.title,
+			name: e.title,
+			abstract: e.summary,
+			genre: e.kind,
+			about: group.title,
+			datePublished: e.date,
+			version: e.version,
+			url: e.doi,
+			identifier: { "@type": "PropertyValue", propertyID: "DOI", value: e.doi.replace("https://doi.org/", "") },
+			author,
+			publisher: { "@type": "Organization", name: "Zenodo", url: "https://zenodo.org" },
+			...(e.code && { isBasedOn: e.code }),
+		})),
+	);
+	return {
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		"@id": r.url,
+		url: r.url,
+		name: `${r.title} by ${p.name}`,
+		description: r.description,
+		inLanguage: site.lang,
+		dateModified: r.updated,
+		author,
+		mainEntity: { "@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) },
+	};
+}

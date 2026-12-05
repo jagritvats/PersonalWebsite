@@ -6,6 +6,7 @@
 	"type": "module",
 	"scripts": {
 		"build": "eleventy",
+		"build:research": "eleventy && bash scripts/research-site.sh",
 		"start": "eleventy --serve",
 		"og": "node scripts/og-images.mjs"
 	},

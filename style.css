@@ -921,6 +921,11 @@ a[target="_blank"]::after {
     font-size: 1.0625rem;
 }
 
+.more__item sub,
+.more__item sup {
+    line-height: 0;
+}
+
 .more__item .more__meta {
     margin-top: 0.6rem;
     font-family: var(--font-display);
