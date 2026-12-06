@@ -16,7 +16,7 @@ export default {
 	description:
 		"Preprints and pre-registrations by Jagrit Vats: certified bounds in combinatorics, optimisation and quantum information, consistency failures in LLM agent memory, and blind Gaia DR4 analyses. Each one is archived on Zenodo with its code on GitHub.",
 	orcid: "0009-0007-6256-031X",
-	updated: "2026-12-03",
+	updated: "2026-12-06",
 
 	groups: [
 		{
@@ -125,7 +125,7 @@ export default {
 					featured: true,
 					code: gh("deltawal"),
 					extra: {
-						label: "Blog post",
+						label: "Write-up",
 						url: "https://jagritvats.com/writing/deltawal-async-agent-memory/",
 					},
 				},

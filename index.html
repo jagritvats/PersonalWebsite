@@ -16,6 +16,7 @@
 		<!-- The same profile as plain text and JSON, for AI assistants and other tools -->
 		<link rel="alternate" type="text/markdown" href="/llms.txt" title="Profile summary for language models" />
 		<link rel="alternate" type="application/json" href="/resume.json" title="Résumé in JSON Resume format" />
+		<link rel="alternate" type="application/pdf" href="/resume.pdf" title="Résumé (PDF)" />
 {%- if collections.posts.length %}
 		<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.writing.title }} by {{ profile.name }}" />
 {%- endif %}
@@ -78,15 +79,17 @@
 					<h1 class="hero__name" id="name"><span>Jagrit</span> <span>Vats</span></h1>
 					<p class="hero__lead">Backend engineer at Bajaj Finserv Health, based in Bangalore.</p>
 					<p class="hero__summary">
-						I'm a core engineer on Sentinel, Vidal Health's new motor insurance platform, where I co-lead
-						parts of the architecture and deployment. Before that I owned the integration
-						layer that connects our services to Salesforce and other external systems over Kafka. Outside
+						I'm a core engineer on Sentinel, Vidal Health's new motor insurance platform, where I lead
+						architecture and solutioning across key modules and set up the CI/CD and production
+						infrastructure from scratch. Before that I owned the core integration layer serving most
+						internal backend and client-facing services over Kafka and Salesforce. Outside
 						work I build and host my own apps, including Crossroom, where AI agents from
 						different vendors work in one room, TeamTakes, a polling app for engineering teams, and
 						Synpse, an AI companion with over 500 installs on Google Play.
 					</p>
 					<div class="actions">
 						<!--email_off--><a class="button" href="mailto:{{ profile.email }}">Email me</a><!--/email_off-->
+						<a href="/resume.pdf">Resume</a>
 						<a href="https://github.com/jagritvats" rel="me">GitHub</a>
 						<a href="https://www.linkedin.com/in/jagritvats/" rel="me">LinkedIn</a>
 					</div>
@@ -507,16 +510,6 @@
 					<h3 class="more__title">Also built in 2026</h3>
 					<ul class="more__list">
 						<li class="more__item">
-							<h4 class="more__name">DeltaWAL (preprint)</h4>
-							<p>Agent memories that extract facts asynchronously answer from a superseded fact while the newest session is still being extracted, and in-place updates erase earlier values. I measured both on LongMemEval-S and fixed them with a Redis write-ahead log read in epoch order. With one session in flight, knowledge-update accuracy goes from 10.0–11.7% to 88.3–96.7%, and writes still acknowledge in 2.67 ms.</p>
-							<p class="more__meta">Python, Redis, Redpanda, PostgreSQL with pgvector.</p>
-							<p class="more__links">
-								<a href="/writing/deltawal-async-agent-memory/">Write-up</a>
-								<a href="https://doi.org/10.5281/zenodo.24446418">Paper</a>
-								<a href="https://github.com/jagritvats/deltawal">Code on GitHub</a>
-							</p>
-						</li>
-						<li class="more__item">
 							<h4 class="more__name">ResidentOps</h4>
 							<p>Handles maintenance issues for a residents' association. When several residents report different faults, it uses a map of the building's equipment to find a shared cause, asks contractors for quotes, and goes to the committee only when money or a judgement call is involved. Spending limits are checked in code, and blocked actions are logged.</p>
 							<p class="more__meta">AWS Agents for Humans hackathon. Python, Strands Agents, Amazon Bedrock.</p>
@@ -592,8 +585,15 @@
 						{%- else %}
 						<p>{{ entry.summary }}</p>
 						{%- endif %}
-						{%- if entry.code %}
-						<p class="more__links"><a href="{{ entry.code }}">Code on GitHub</a></p>
+						{%- if entry.extra or entry.code %}
+						<p class="more__links">
+							{%- if entry.extra %}
+							<a href="{{ entry.extra.url }}">{{ entry.extra.label }}</a>
+							{%- endif %}
+							{%- if entry.code %}
+							<a href="{{ entry.code }}">Code on GitHub</a>
+							{%- endif %}
+						</p>
 						{%- endif %}
 					</li>
 					{%- endif %}
@@ -644,6 +644,7 @@
 				<!-- email_off stops Cloudflare replacing the address with "[email protected]" -->
 				<!--email_off--><a class="contact__email" href="mailto:{{ profile.email }}">{{ profile.email }}</a><!--/email_off-->
 				<ul class="contact__links">
+					<li><a href="/resume.pdf">Resume (PDF)</a></li>
 					{%- if profile.phone %}
 					<li><a href="tel:{{ profile.phone | phoneTel }}">{{ profile.phone | phoneDisplay | replace(" ", "&nbsp;") | safe }}</a></li>
 					{%- endif %}
