@@ -14,6 +14,38 @@ export function pick(value, output) {
 	return value[output] ?? value.text;
 }
 
+// Strip inline **bold** and `code` markers for plain-text outputs (resume.json, llms.txt).
+export function plainText(text) {
+	return String(text ?? "")
+		.replace(/\*\*([^*]+)\*\*/g, "$1")
+		.replace(/`([^`]+)`/g, "$1");
+}
+
+// Render inline **bold** and `code` markers as safe HTML for the page.
+export function inlineHtml(text) {
+	return String(text ?? "")
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/\*\*([^*]+)\*\*/g, '<strong class="point__em">$1</strong>')
+		.replace(/`([^`]+)`/g, '<code class="point__code">$1</code>');
+}
+
+function formatHighlight(h, output) {
+	const body = plainText(pick(h, output));
+	return h.lead ? `${h.lead}: ${body}` : body;
+}
+
+function flatHighlights(job, output) {
+	if (job.groups?.length) {
+		return job.groups.flatMap((g) => [
+			`${g.title} (${g.meta}): ${plainText(g.summary)}`,
+			...g.highlights.map((h) => formatHighlight(h, output)),
+		]);
+	}
+	return (job.highlights ?? []).map((h) => formatHighlight(h, output));
+}
+
 // "2023-07" -> "July 2023" (long) or "Jul 2023" (short)
 export function monthYear(yearMonth, style = "long") {
 	const [year, month] = String(yearMonth).split("-").map(Number);
@@ -264,7 +296,7 @@ export function resume(p, site) {
 				startDate: first.start,
 				...(last.end && { endDate: last.end }),
 				...(job.roles.length > 1 && { summary: `${newest}. ${joinRoles(older)}.` }),
-				highlights: job.highlights.map((h) => pick(h, "resume")),
+				highlights: flatHighlights(job, "resume"),
 			};
 		}),
 		education: p.education.map((e) => ({
@@ -276,6 +308,14 @@ export function resume(p, site) {
 			endDate: e.endDate,
 			score: `${e.gpa}/${e.gpaScale} CGPA`,
 		})),
+		...(p.awards?.length && {
+			awards: p.awards.map((a) => ({
+				title: a.title,
+				date: a.date,
+				awarder: a.awarder,
+				...(a.summary && { summary: a.summary }),
+			})),
+		}),
 		certificates: p.certificates.items.map((c) => ({
 			name: p.certificates.namePrefix + c.name,
 			issuer: p.certificates.issuer,
@@ -334,12 +374,20 @@ export function llms(p, site, posts = []) {
 			job.roles.length > 1
 				? `${job.company}, ${jobPeriod(job)}. ${joinRoles(roleClauses(job))}.`
 				: `${job.company}, ${currentRole(job).title.toLowerCase()}, ${jobPeriod(job)}.`;
-		const highlights = job.highlights.map((h) => pick(h, "llms"));
-		if (highlights.length === 1) {
-			add(`- ${head} ${highlights[0]}`);
-		} else {
+		if (job.groups?.length) {
 			add(`- ${head}`);
-			for (const h of highlights) add(`  - ${h}`);
+			for (const g of job.groups) {
+				add(`  - ${g.title} (${g.meta}): ${plainText(g.summary)}`);
+				for (const h of g.highlights) add(`    - ${formatHighlight(h, "llms")}`);
+			}
+		} else {
+			const highlights = job.highlights.map((h) => formatHighlight(h, "llms"));
+			if (highlights.length === 1) {
+				add(`- ${head} ${highlights[0]}`);
+			} else {
+				add(`- ${head}`);
+				for (const h of highlights) add(`  - ${h}`);
+			}
 		}
 	}
 	add("");
@@ -373,6 +421,12 @@ export function llms(p, site, posts = []) {
 	}
 	const certs = p.certificates.items.map((c) => (c.url ? `[${c.name}](${c.url})` : c.name));
 	add(`- ${p.certificates.issuer} certifications: ${joinAnd(certs)}`);
+	if (p.awards?.length) {
+		for (const a of p.awards) {
+			const detail = a.summary ? ` (${a.summary.charAt(0).toLowerCase() + a.summary.slice(1)})` : "";
+			add(`- ${a.title}, ${a.awarder}, ${monthYear(a.date)}${detail}`);
+		}
+	}
 
 	return `${lines.join("\n")}\n`;
 }

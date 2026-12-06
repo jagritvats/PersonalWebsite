@@ -132,6 +132,7 @@ export default function (eleventyConfig) {
 		return `${url}?v=${assetHashes.get(url)}`;
 	});
 	eleventyConfig.addFilter("pick", profile.pick);
+	eleventyConfig.addFilter("inlineHtml", profile.inlineHtml);
 	eleventyConfig.addFilter("monthYear", profile.monthYear);
 	eleventyConfig.addFilter("rolePeriod", profile.rolePeriod);
 	eleventyConfig.addFilter("jobPeriod", profile.jobPeriod);
