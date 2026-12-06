@@ -50,15 +50,15 @@
 			],
 			"highlights": [
 				{
-					"page": "Since July 2026: core engineer on Sentinel, Vidal Health's new motor insurance platform, built for several countries and first rolled out for a client in Qatar. One Java 25, Spring Boot 4 and Spring Modulith application covers quoting, underwriting, issuance, endorsements, claims, billing and reinsurance. Independently lead architecture, module design, domain entities and solutioning in a fast-shipping, high-ownership team, and set up the deployment infrastructure from scratch (VMs provisioned with Ansible, Azure Pipelines to a multi-node Docker Swarm cluster).",
-					"resume": "Core engineer on Sentinel (since July 2026), Vidal Health's motor insurance platform, built for several countries and first rolled out for a client in Qatar: quoting, underwriting, issuance, endorsements, claims, billing and reinsurance in one Java 25 / Spring Boot 4 / Spring Modulith application. Independently lead module architecture, domain entities and solutioning in a high-ownership team, and built the deployment infrastructure from scratch (VMs provisioned with Ansible, Azure Pipelines to a multi-node Docker Swarm cluster).",
-					"llms": "Since July 2026, core engineer on Sentinel, Vidal Health's motor insurance platform, built for several countries and first rolled out for a client in Qatar. One Java 25, Spring Boot 4 and Spring Modulith application covers quoting, underwriting, issuance, endorsements, claims, billing and reinsurance. Independently leads module architecture, domain entities and solutioning in a high-ownership team, and built the deployment infrastructure from scratch (VMs provisioned with Ansible, Azure Pipelines to a multi-node Docker Swarm cluster)."
+					"page": "Since July 2026: core engineer on Sentinel, Vidal Health's new motor insurance platform (6–8 engineers, built 0→1; first rollout in Qatar). One Java 25, Spring Boot 4 and Spring Modulith application covers quoting, underwriting, issuance, endorsements, claims, billing and reinsurance. Lead architecture and module design for core domains (pricing, claims) and stood up the deployment infrastructure from scratch (VMs provisioned with Ansible, Azure Pipelines to a multi-node Docker Swarm cluster).",
+					"resume": "Core engineer on Sentinel (since July 2026), Vidal Health's motor insurance platform (6–8 engineers, built 0→1; first rollout in Qatar): quoting through reinsurance in one Java 25 / Spring Boot 4 / Spring Modulith app. Lead architecture and module design for core domains (pricing, claims) and stood up production deployment infrastructure from scratch (Ansible VMs, Azure Pipelines, multi-node Docker Swarm).",
+					"llms": "Since July 2026, core engineer on Sentinel, Vidal Health's motor insurance platform (6–8 engineers, built 0→1; first rollout in Qatar). One Java 25, Spring Boot 4 and Spring Modulith application covers quoting, underwriting, issuance, endorsements, claims, billing and reinsurance. Leads architecture and module design for core domains (pricing, claims) and stood up the deployment infrastructure from scratch (VMs provisioned with Ansible, Azure Pipelines to a multi-node Docker Swarm cluster)."
 				},
 				{
-					"text": "Built Sentinel's pricing rule engine (risk-based rate tables, depreciation, add-ons, third-party tariffs). Fixed a production 504 spike, where median latency had grown from 7–10 s to 63–82 s, by cutting fleet-pricing database queries from about 216 to 1–3 per vehicle and halving payment-start validation passes."
+					"text": "Built Sentinel's pricing rule engine (risk-based rate tables, depreciation, add-ons, third-party tariffs). Fixed a production 504 spike, where median latency had grown from 7–10 s to 63–82 s, by cutting fleet-pricing database queries from about 216 to 1–3 per vehicle and halving payment-start validation passes, bringing p95 to about 2 s."
 				},
 				{
-					"text": "Added a GraalVM native-image build that cut memory by about 79% (2.36 GiB to 494 MiB). CI fails a build on module-boundary drift, field-dictionary violations or a route without JWT protection."
+					"text": "Added a GraalVM native-image build that cut memory by about 79% (2.36 GiB to 494 MiB). CI fails a build on module-boundary drift, field-dictionary violations or a route without JWT protection, keeping agent-written code aligned with the architecture. Also built the team's Claude Code feature-delivery skill and subagent flows, an adversarial-review pass for PRs, and a shared Markdown context index over product docs, client samples and UI prototypes."
 				},
 				{
 					"text": "Own claims end to end across the customer, garage and surveyor portals (first notice of loss, estimates, LPO checklists, transfer-letter PDFs, status tracking), and integrated hosted card checkout with webhook routing.",
@@ -69,20 +69,20 @@
 					"llms": "Runs Sentinel's production deploys on Docker Swarm (several replicas, start-first rollouts with automatic rollback), sends OpenTelemetry to ClickStack, and moved runtime secrets to OpenBao with each stack kept separate."
 				},
 				{
-					"page": "Review code and approve PRs, architecture, database schemas and API contracts, and lead technical solutioning and estimations across my team, partner backend teams, PMs and external partners. Mentored multiple SDE-1s and interns, onboarded engineers from other stacks (including KT for senior engineers joining my previous team), and ran org-wide intern onboarding sessions.",
-					"resume": "Review code and approve PRs, architecture, DB schemas and API contracts; lead technical solutioning and estimations in-team, cross-team and cross-org with partners and PMs. Mentored multiple SDE-1s and interns, onboarded engineers from other stacks (including KT for senior engineers joining my previous team), and ran org-wide intern onboarding sessions.",
-					"llms": "Reviews code and approves PRs, architecture, database schemas and API contracts, and leads technical solutioning and estimations across his team, partner backend teams, PMs and external partners. Mentored multiple SDE-1s and interns, onboarded engineers from other stacks (including KT for senior engineers joining his previous team), and ran org-wide intern onboarding sessions."
+					"page": "Review PRs, architecture, database schemas and API contracts; partner with PMs, other backend teams and external partners on solutioning and estimations. Mentored multiple SDE-1s and interns, ran org-wide intern onboarding sessions, and led KT for incoming engineers (including senior hires joining my previous team).",
+					"resume": "Review PRs, architecture, DB schemas and API contracts; partner with PMs, backend teams and external partners on solutioning and estimations. Mentor SDE-1s and interns, run org-wide intern onboarding, and led KT for incoming engineers (including senior hires).",
+					"llms": "Reviews PRs, architecture, database schemas and API contracts; partners with PMs, other backend teams and external partners on solutioning and estimations. Mentored multiple SDE-1s and interns, ran org-wide intern onboarding sessions, and led KT for incoming engineers (including senior hires joining his previous team)."
 				},
 				{
-					"page": "2023 to 2026: owned the core integration layer, a central Java 21 and Spring Boot service serving most internal backend and client-facing services in front of Salesforce Vlocity for policies, claims, benefits, issuance and product sync. It talks to other systems through Kafka events, and retry topics and dead-letter queues mean a failed event is either tried again or parked for replay. Redis caching cut policy status lookups from 2.3 s to 91 ms.",
-					"resume": "Owned the core integration layer (2023 to 2026): a central Java 21 / Spring Boot platform service serving most internal backend and client-facing services in front of Salesforce Vlocity for policies, claims, benefits, issuance and product sync, connected to other systems through Kafka with retry topics and dead-letter queues. Redis caching cut policy status lookups from 2.3 s to 91 ms.",
-					"llms": "From 2023 to 2026, owned the core integration layer: a central Java 21 and Spring Boot platform service serving most internal backend and client-facing services in front of Salesforce Vlocity for policies, claims, benefits, issuance and product sync, connected to other systems through Kafka with retry topics and dead-letter queues. Redis caching cut policy status lookups from 2.3 s to 91 ms."
+					"page": "2023 to 2026: owned the core integration layer serving downstream internal backend and client-facing services in front of Salesforce Vlocity (Java 21, Spring Boot, MongoDB, Redis, Kafka) for policies, claims, benefits, issuance and product sync, with retry topics and dead-letter queues. Redis caching cut policy status lookups from 2.3 s to 91 ms, and a query fix took policy details from 806 ms to 48 ms.",
+					"resume": "Owned the core integration layer (2023 to 2026) serving downstream backend and client-facing services in front of Salesforce Vlocity (Java 21 / Spring Boot, MongoDB, Redis, Kafka) with retry topics and dead-letter queues. Redis caching cut status lookups from 2.3 s to 91 ms; a query fix took policy details from 806 ms to 48 ms.",
+					"llms": "From 2023 to 2026, owned the core integration layer serving downstream internal backend and client-facing services in front of Salesforce Vlocity (Java 21, Spring Boot, MongoDB, Redis, Kafka) for policies, claims, benefits, issuance and product sync, with retry topics and dead-letter queues. Redis caching cut policy status lookups from 2.3 s to 91 ms, and a query fix took policy details from 806 ms to 48 ms."
 				},
 				{
 					"text": "Moved I/O-bound APIs, Kafka consumers and scheduled jobs onto Java 21 virtual threads, including endpoints that call several downstream APIs in parallel. Replaced synchronized blocks with ReentrantLock to stop carrier-thread pinning and kept trace IDs intact. Peak burst capacity went up about 5x, average production latency fell 36% (286 to 182 ms), and cascading hung-thread 504s stopped."
 				},
 				{
-					"text": "Built the gRPC bridge that subscribes to Salesforce Platform Events (replay-ID recovery, token refresh, single-pod readiness) and the Kafka processor behind it, with dead-letter handling."
+					"text": "Built the gRPC bridge that subscribes to Salesforce Platform Events (replay-ID recovery, token refresh, single-pod readiness) and streams into Kafka, absorbing burst loads of around 100k events while downstream services apply backpressure through bounded Kafka partitions and controlled consumer concurrency, with dead-letter handling."
 				},
 				{
 					"text": "Replaced wkhtmltopdf with a pooled headless Chromium service for claim letters and welcome kits (recycling on failure, dead-letter topics, graceful shutdown), deployed through ArgoCD. In a load test at 20 concurrent users, p95 was 2.6 s with 0.26% errors."
@@ -216,6 +216,22 @@
 			}
 		},
 		{
+			"id": "watchstander",
+			"name": "watchstander",
+			"url": "https://github.com/jagritvats/watchstander",
+			"repo": "https://github.com/jagritvats/watchstander",
+			"llms": "Open-source Kubernetes on-call agent and 16-fault benchmark (watchbench). A mutation-tested deterministic policy—not the model—gates fixes by blast radius, holds wide changes for human approval, and requires every diagnosis to cite observed metrics, logs or traces. Python, FastAPI, Kubernetes, Kafka, Postgres, OpenTelemetry, Prometheus, Loki, Tempo, Anthropic SDK, MCP.",
+			"resume": {
+				"description": "Kubernetes on-call agent and 16-fault benchmark where a mutation-tested deterministic policy gates fixes by blast radius and every diagnosis cites observed telemetry.",
+				"keywords": ["Python", "FastAPI", "Kubernetes", "Kafka", "OpenTelemetry", "Prometheus", "Anthropic SDK", "MCP"]
+			},
+			"jsonld": {
+				"@type": "SoftwareSourceCode",
+				"programmingLanguage": "Python",
+				"description": "Kubernetes on-call agent and 16-fault benchmark with a mutation-tested deterministic blast-radius policy and evidence-cited diagnoses."
+			}
+		},
+		{
 			"id": "residentops",
 			"name": "ResidentOps",
 			"url": "https://residentops.synpse.app",
@@ -289,8 +305,8 @@
 		},
 		{
 			"name": "AI",
-			"list": "Gemini, Grok and Claude APIs, local models through Ollama, Google ADK, Strands Agents, LangGraph, LangChain, MCP, embeddings and retrieval",
-			"keywords": ["Gemini API", "Grok API", "Claude API", "Ollama", "Google ADK", "Strands Agents", "LangGraph", "LangChain", "MCP", "Embeddings and retrieval"]
+			"list": "Claude Code (skills, subagents), Anthropic SDK, Gemini, Grok and Claude APIs, Amazon Bedrock, Vertex AI, local models through Ollama, Google ADK, Strands Agents, LangGraph, LangChain, MCP, evals, embeddings and pgvector retrieval",
+			"keywords": ["Claude Code", "Anthropic SDK", "Gemini API", "Grok API", "Claude API", "Amazon Bedrock", "Vertex AI", "Ollama", "Google ADK", "Strands Agents", "LangGraph", "LangChain", "MCP", "Evals", "Embeddings and pgvector retrieval"]
 		},
 		{
 			"name": "Self-hosting",
@@ -329,6 +345,15 @@
 			}
 		]
 	},
+
+	"awards": [
+		{
+			"title": "Sharp Shark award",
+			"awarder": "Bajaj Finserv Health",
+			"date": "2025-09",
+			"summary": "For proactive integrations across modules"
+		}
+	],
 
 	"jsonld": {
 		"$comment": "Only used in the homepage JSON-LD (schema.org).",

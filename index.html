@@ -510,6 +510,15 @@
 					<h3 class="more__title">Also built in 2026</h3>
 					<ul class="more__list">
 						<li class="more__item">
+							<h4 class="more__name">watchstander</h4>
+							<p>An open-source Kubernetes on-call agent and 16-fault benchmark. A mutation-tested deterministic policy—not the model—gates fixes by blast radius, holds wide changes for human approval, and requires every diagnosis to cite observed metrics, logs or traces.</p>
+							<p class="more__meta">Python, FastAPI, Kubernetes, Kafka, OpenTelemetry, Prometheus, Loki, Tempo, Anthropic SDK, MCP.</p>
+							<p class="more__links">
+								<a href="https://github.com/jagritvats/watchstander">Code on GitHub</a>
+								<a href="https://github.com/jagritvats/watchstander/tree/main/docs/results">Benchmark results</a>
+							</p>
+						</li>
+						<li class="more__item">
 							<h4 class="more__name">ResidentOps</h4>
 							<p>Handles maintenance issues for a residents' association. When several residents report different faults, it uses a map of the building's equipment to find a shared cause, asks contractors for quotes, and goes to the committee only when money or a judgement call is involved. Spending limits are checked in code, and blocked actions are logged.</p>
 							<p class="more__meta">AWS Agents for Humans hackathon. Python, Strands Agents, Amazon Bedrock.</p>
@@ -617,7 +626,7 @@
 
 			<section class="section" id="education" aria-labelledby="education-title">
 				<div class="section__head">
-					<h2 class="section__title" id="education-title">Education</h2>
+					<h2 class="section__title" id="education-title">Education &amp; awards</h2>
 				</div>
 				<div class="education">
 					{%- for e in profile.education %}
@@ -633,6 +642,14 @@
 						{% if loop.last and not loop.first %}and {% endif %}{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}{% if loop.revindex > 2 %},{% endif %}
 						{%- endfor %}
 					</p>
+					{%- if profile.awards and profile.awards.length %}
+					<p>
+						<strong>Awards</strong><br />
+						{%- for a in profile.awards %}
+						{{ a.title }}, {{ a.awarder }} ({{ a.date | monthYear }}){% if a.summary %}, {{ a.summary | lower }}{% endif %}{% if not loop.last %}<br />{% endif %}
+						{%- endfor %}
+					</p>
+					{%- endif %}
 				</div>
 			</section>
 
