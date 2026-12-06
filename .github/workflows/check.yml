@@ -46,9 +46,10 @@ jobs:
           status() { curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$1"; }
           header() { curl -sI "http://localhost:8080$1" | tr -d '\r' | grep -i "^$2:" ; }
 
-          for path in / /writing/ /research/ /llms.txt /resume.json /sitemap.xml /site.webmanifest /images/og.png; do
+          for path in / /writing/ /research/ /llms.txt /resume.json /resume.pdf /sitemap.xml /site.webmanifest /images/og.png; do
             [ "$(status "$path")" = 200 ] || fail "$path did not return 200"
           done
+          [ "$(status /cv.pdf)" = 301 ] || fail "/cv.pdf did not redirect to /resume.pdf"
           [ "$(status /no-such-page)" = 404 ] || fail "missing page did not return 404"
           curl -s http://localhost:8080/no-such-page | grep -q 'dead-lettered' || fail "404 page is not the site's own"
           [ "$(status /404.html)" = 404 ] || fail "/404.html should not be reachable directly"

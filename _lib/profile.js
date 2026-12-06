@@ -315,7 +315,7 @@ export function llms(p, site, posts = []) {
 
 	add(`# ${p.name}`, "", `> ${p.summary.llms}`, "");
 	add(
-		`This file summarises ${p.url} for language models and other tools. A structured résumé is at ${site.url}/resume.json in JSON Resume format.`,
+		`This file summarises ${p.url} for language models and other tools. A PDF résumé is at ${site.url}/resume.pdf and a structured copy at ${site.url}/resume.json in JSON Resume format.`,
 		"",
 	);
 
@@ -324,6 +324,7 @@ export function llms(p, site, posts = []) {
 	if (p.phone) add(`- Phone: ${phoneDisplay(p.phone)}`);
 	for (const profile of p.profiles) add(`- [${profile.network}](${profile.url})`);
 	add(`- [Website](${p.url})`);
+	add(`- [Resume (PDF)](${site.url}/resume.pdf)`);
 	if (p.photo) add(`- [Photo](${p.photo.url})`);
 	add("");
 
@@ -351,12 +352,6 @@ export function llms(p, site, posts = []) {
 		add(`- ${name}: ${project.llms}${code}`);
 	}
 	add("");
-
-	add("## Client builds", "");
-	add(
-		`Five self-initiated builds that show the freelance work ${p.name} takes on (an app rescue, a redesign audit tool, a clinic booking assistant, Shopify themes and a real-estate site), with launch prices and contact addresses: ${site.url}/builds/`,
-		"",
-	);
 
 	if (posts.length) {
 		add("## Writing", "");

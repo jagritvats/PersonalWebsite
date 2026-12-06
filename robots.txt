@@ -1,5 +1,5 @@
 # Search engines and AI assistants are welcome to read and index this site.
-# A plain-text summary for language models is at /llms.txt, and a JSON résumé at /resume.json.
+# A plain-text summary for language models is at /llms.txt, a PDF résumé at /resume.pdf, and a JSON résumé at /resume.json.
 
 User-agent: *
 Allow: /

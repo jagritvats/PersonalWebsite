@@ -43,6 +43,7 @@ export default function (eleventyConfig) {
 		"site.webmanifest",
 		"apple-touch-icon.png",
 		"robots.txt",
+		"resume.pdf",
 		"fonts",
 		"images",
 	]) {
