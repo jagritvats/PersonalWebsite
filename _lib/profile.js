@@ -276,6 +276,14 @@ export function resume(p, site) {
 			endDate: e.endDate,
 			score: `${e.gpa}/${e.gpaScale} CGPA`,
 		})),
+		...(p.awards?.length && {
+			awards: p.awards.map((a) => ({
+				title: a.title,
+				date: a.date,
+				awarder: a.awarder,
+				...(a.summary && { summary: a.summary }),
+			})),
+		}),
 		certificates: p.certificates.items.map((c) => ({
 			name: p.certificates.namePrefix + c.name,
 			issuer: p.certificates.issuer,
@@ -373,6 +381,12 @@ export function llms(p, site, posts = []) {
 	}
 	const certs = p.certificates.items.map((c) => (c.url ? `[${c.name}](${c.url})` : c.name));
 	add(`- ${p.certificates.issuer} certifications: ${joinAnd(certs)}`);
+	if (p.awards?.length) {
+		for (const a of p.awards) {
+			const detail = a.summary ? ` (${a.summary.charAt(0).toLowerCase() + a.summary.slice(1)})` : "";
+			add(`- ${a.title}, ${a.awarder}, ${monthYear(a.date)}${detail}`);
+		}
+	}
 
 	return `${lines.join("\n")}\n`;
 }
