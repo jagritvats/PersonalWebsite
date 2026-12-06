@@ -99,8 +99,8 @@
 							"text": "Streams Salesforce Platform Events into Kafka (replay-ID recovery, token refresh), absorbing **~100k-event bursts** while downstream services backpressure via bounded Kafka partitions and controlled consumer concurrency, with retry topics and DLQs."
 						},
 						{
-							"lead": "PDF rendering & startup",
-							"text": "Replaced `wkhtmltopdf` with pooled headless Chromium on ArgoCD (**p95 2.6 s**, **0.26% errors** at 20 concurrent renders); **halved service startup time** via init and Kubernetes probe tuning, adopted by other teams."
+							"lead": "Kubernetes, ArgoCD & PDF rendering",
+							"text": "Configured AKS deploys (Helm, **HPA/KEDA** autoscaling), built a PostSync job for the **Helm → ArgoCD** migration, and **halved service startup time** via init and probe tuning (adopted by other teams). Replaced `wkhtmltopdf` with pooled headless Chromium (**p95 2.6 s**, **0.26% errors** at 20 concurrent renders)."
 						},
 						{
 							"lead": "API gateway & resilience",
@@ -295,13 +295,13 @@
 	"skills": [
 		{
 			"name": { "text": "At work", "resume": "Backend (at work)" },
-			"list": "Java 21 and 25, Spring Boot, Spring Modulith, GraalVM native image, JPA/Hibernate, microservices, REST APIs, gRPC, Kafka (retries, dead-letter queues), concurrency and virtual threads, Redis, MongoDB, Resilience4j, JUnit, Mockito, OpenAPI/Swagger",
-			"keywords": ["Java", "Spring Boot", "Spring Modulith", "GraalVM native image", "JPA/Hibernate", "Microservices", "REST APIs", "gRPC", "Kafka (retries, dead-letter queues)", "Concurrency and virtual threads", "Redis", "MongoDB", "Resilience4j", "JUnit", "Mockito", "OpenAPI/Swagger"]
+			"list": "Java 21 and 25, Spring Boot, Spring Modulith, GraalVM native image, JPA/Hibernate, microservices, REST APIs, gRPC, Kafka (retries, dead-letter queues), concurrency and virtual threads, Redis, MongoDB, Oracle, Resilience4j, JUnit, Mockito, OpenAPI/Swagger",
+			"keywords": ["Java", "Spring Boot", "Spring Modulith", "GraalVM native image", "JPA/Hibernate", "Microservices", "REST APIs", "gRPC", "Kafka (retries, dead-letter queues)", "Concurrency and virtual threads", "Redis", "MongoDB", "Oracle", "Resilience4j", "JUnit", "Mockito", "OpenAPI/Swagger"]
 		},
 		{
 			"name": { "text": "Deployment", "llms": "Deployment at work", "resume": "Deployment (at work)" },
-			"list": "Kubernetes (AKS), ArgoCD, Docker, Docker Swarm, Ansible, Azure Pipelines, Azure API Management, OpenBao",
-			"keywords": ["Kubernetes (AKS)", "ArgoCD", "Docker", "Docker Swarm", "Ansible", "Azure Pipelines", "Azure API Management", "OpenBao"]
+			"list": "Kubernetes (AKS), Helm, KEDA, ArgoCD, Docker, Docker Swarm, Ansible, Azure Pipelines, Azure API Management, OpenBao",
+			"keywords": ["Kubernetes (AKS)", "Helm", "KEDA", "ArgoCD", "Docker", "Docker Swarm", "Ansible", "Azure Pipelines", "Azure API Management", "OpenBao"]
 		},
 		{
 			"name": "Observability",
