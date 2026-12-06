@@ -805,6 +805,62 @@ a[target="_blank"]::after {
     font-variant-numeric: tabular-nums;
 }
 
+.job__group + .job__group {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+}
+
+.job__group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.85rem;
+}
+
+.job__group-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.job__group-meta {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+}
+
+.job__group-summary {
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+}
+
+.job__group .points {
+    gap: 0.7rem;
+    margin-top: 0.9rem;
+}
+
+.point__lead {
+    font-family: var(--font-display);
+    font-size: 0.95em;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.point__em {
+    font-family: var(--font-display);
+    font-size: 0.93em;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.point__code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+}
+
 /* ================================ */
 /* == Projects                   == */
 /* ================================ */

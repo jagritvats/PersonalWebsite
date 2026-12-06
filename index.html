@@ -185,14 +185,33 @@
 						{%- endfor %}
 					</ol>
 					{%- endif %}
-					{%- if job.highlights.length > 1 %}
+					{%- if job.groups and job.groups.length %}
+					{%- for group in job.groups %}
+					<div class="job__group">
+						<div class="job__group-head">
+							<h4 class="job__group-title">{{ group.title }}</h4>
+							{%- if group.meta %}
+							<p class="job__group-meta">{{ group.meta }}</p>
+							{%- endif %}
+						</div>
+						{%- if group.summary %}
+						<p class="job__group-summary">{{ group.summary }}</p>
+						{%- endif %}
+						<ul class="points">
+							{%- for h in group.highlights %}
+							<li>{% if h.lead %}<strong class="point__lead">{{ h.lead }}.</strong> {% endif %}{{ h | pick("page") | inlineHtml | safe }}</li>
+							{%- endfor %}
+						</ul>
+					</div>
+					{%- endfor %}
+					{%- elif job.highlights.length > 1 %}
 					<ul class="points">
 						{%- for h in job.highlights %}
-						<li>{{ h | pick("page") }}</li>
+						<li>{% if h.lead %}<strong class="point__lead">{{ h.lead }}.</strong> {% endif %}{{ h | pick("page") | inlineHtml | safe }}</li>
 						{%- endfor %}
 					</ul>
 					{%- else %}
-					<p>{{ job.highlights[0] | pick("page") }}</p>
+					<p>{{ job.highlights[0] | pick("page") | inlineHtml | safe }}</p>
 					{%- endif %}
 				</article>
 				{%- endfor %}
