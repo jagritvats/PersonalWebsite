@@ -111,4 +111,4 @@ The curfew gap and the golden-hour tests were both time bugs, one across midnigh
 
 The boundary between the model and the checker is also weaker than it looks. Right now it holds only because `build_option` is the only place an option gets made. Nothing in the types stops someone adding a second path, so it's a convention I have to keep in mind. I'd rather the types enforced it.
 
-The code is public at [github.com/jagritvats/scenepilot-public](https://github.com/jagritvats/scenepilot-public), with more than 600 tests.
+The code and test suite are public at [github.com/jagritvats/scenepilot-public](https://github.com/jagritvats/scenepilot-public).
