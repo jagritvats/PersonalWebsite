@@ -92,7 +92,7 @@
 						},
 						{
 							"lead": "Java 21 virtual threads",
-							"text": "Moved I/O-bound APIs, Kafka consumers and scheduled jobs to virtual threads (`ReentrantLock` over `synchronized` to stop pinning): **~5x burst capacity**, **36% lower latency** (**286 → 182 ms**), no hung-thread 504s."
+							"text": "Moved I/O-bound APIs, Kafka consumers and scheduled jobs to virtual threads (`ReentrantLock` over `synchronized` to stop pinning): **~5x burst capacity** and **36% lower latency** (**286 → 182 ms**)."
 						},
 						{
 							"lead": "gRPC → Kafka bridge",
