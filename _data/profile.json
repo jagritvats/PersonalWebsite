@@ -104,7 +104,7 @@
 						},
 						{
 							"lead": "API gateway & resilience",
-							"text": "Owned Azure API Management across dev, UAT and prod (JWT policies, **1,000 req/min** per-IP rate limits from 850–870 peaks, OpenAPI from CI); added payload encryption, trace-ID interceptors, Resilience4j circuit breakers and ShedLock."
+							"text": "Owned Azure API Management across dev, UAT and prod (JWT policies, per-IP rate limits, OpenAPI from CI); added payload encryption, trace-ID interceptors, Resilience4j circuit breakers and ShedLock."
 						},
 						{
 							"lead": "Partner integrations",
