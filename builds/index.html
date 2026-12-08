@@ -1,5 +1,6 @@
 ---
 eleventyExcludeFromCollections: true
+draft: true
 ---
 {#- /builds/: client work. The pieces, their live URLs and prices are in _data/clientBuilds.js. -#}
 {%- set pageTitle = "Client builds: app rescues, redesigns, Shopify themes, sites and an on-call agent" -%}
@@ -14,7 +15,7 @@ eleventyExcludeFromCollections: true
 		<title>{{ pageTitle }} | {{ profile.name }}</title>
 		<meta name="description" content="{{ pageDescription }}" />
 		<meta name="author" content="{{ profile.name }}" />
-		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+		<meta name="robots" content="noindex, nofollow" />
 		<link rel="canonical" href="{{ site.url }}/builds/" />
 
 		<meta property="og:type" content="website" />

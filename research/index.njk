@@ -6,9 +6,9 @@ permalink: /research/
     optional mirror research.jagritvats.com (see scripts/research-site.sh). The entries are in _data/research.js.
     Links back to the main site are absolute (siteHome), because on the subdomain "/" is this page. -#}
 {%- set siteHome = site.url + "/" -%}
-{%- set pageTitle = "Research: preprints, certified bounds and pre-registrations" -%}
+{%- set pageTitle = "Research: preprints, certified bounds and pre-registrations" if research.isResearchMirror else "Research: systems and LLM agent memory" -%}
 {%- set ogImage = site.url + "/images/og/research.png" -%}
-{%- set ogImageAlt = "Research by Jagrit Vats: preprints and pre-registrations, each archived on Zenodo with its code." -%}
+{%- set ogImageAlt = ("Research by Jagrit Vats: preprints and pre-registrations, each archived on Zenodo with its code." if research.isResearchMirror else "Research by Jagrit Vats: DeltaWAL and consistency in asynchronous LLM agent memory, archived on Zenodo with its code.") -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang }}">
 	<head>
@@ -52,6 +52,7 @@ permalink: /research/
 		<main id="main">
 			<header class="research-head" id="top">
 				<h1 class="research-head__title">Research</h1>
+				{%- if research.isResearchMirror %}
 				<p class="hero__lead">Preprints, certified bounds and pre-registered analyses.</p>
 				<p class="hero__summary">
 					I'm a backend engineer, and I do independent, AI-assisted research on the side using a
@@ -60,11 +61,20 @@ permalink: /research/
 					and blind analyses of Gaia DR4. Every item below is archived on Zenodo with a DOI, and
 					the code and certificates behind it are public, so each claim can be checked.
 				</p>
+				{%- else %}
+				<p class="hero__lead">Systems and LLM agent memory preprints.</p>
+				<p class="hero__summary">
+					Where my backend work meets research: measuring consistency failures in asynchronous LLM
+					agent memory pipelines and fixing them with a write-ahead log. Archived on Zenodo with
+					reproducible code and evaluation harnesses on GitHub.
+				</p>
+				{%- endif %}
 				<ul class="research-head__ids">
 					<li><a href="https://orcid.org/{{ research.orcid }}" rel="me">ORCID {{ research.orcid }}</a></li>
 					<li><a href="https://github.com/jagritvats" rel="me">GitHub</a></li>
 					<li><a href="{{ siteHome }}">About me</a></li>
 				</ul>
+				{%- if research.groups.length > 1 %}
 				<nav class="research-toc" aria-label="Research areas">
 					<ul>
 						{%- for group in research.groups %}
@@ -72,6 +82,7 @@ permalink: /research/
 						{%- endfor %}
 					</ul>
 				</nav>
+				{%- endif %}
 			</header>
 			{%- for group in research.groups %}
 
@@ -114,8 +125,9 @@ permalink: /research/
 
 			<section class="section research-note" aria-labelledby="note-title">
 				<div class="section__head">
-					<h2 class="section__title" id="note-title">About these papers</h2>
+					<h2 class="section__title" id="note-title">{{ "About these papers" if research.isResearchMirror else "About this preprint" }}</h2>
 				</div>
+				{%- if research.isResearchMirror %}
 				<p>
 					These are preprints and pre-registrations, and none of them has been peer reviewed yet.
 					The work is AI-assisted, built through a custom verification setup: automated validation
@@ -124,6 +136,13 @@ permalink: /research/
 					DOIs point to the latest version of each record. If you find a mistake, or want to talk
 					about any of this, write to <!--email_off--><a href="mailto:hello@jagritvats.com">hello@jagritvats.com</a><!--/email_off-->.
 				</p>
+				{%- else %}
+				<p>
+					This is an independent preprint (not peer reviewed), archived on Zenodo with its code and
+					evaluation scripts on GitHub so every result can be reproduced. If you find a mistake, or
+					want to talk about it, write to <!--email_off--><a href="mailto:hello@jagritvats.com">hello@jagritvats.com</a><!--/email_off-->.
+				</p>
+				{%- endif %}
 				<p class="research-note__updated">Last updated <time datetime="{{ research.updated }}">{{ research.updated | readableDate }}</time>.</p>
 			</section>
 		</main>
