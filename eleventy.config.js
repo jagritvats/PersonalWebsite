@@ -29,9 +29,7 @@ export default function (eleventyConfig) {
 	for (const path of [
 		"style.css",
 		"writing.css",
-		"builds.css",
 		"research.css",
-		"builds/img",
 		"script.js",
 		"favicon.ico",
 		"favicon.svg",
@@ -48,6 +46,11 @@ export default function (eleventyConfig) {
 		"images",
 	]) {
 		eleventyConfig.addPassthroughCopy(path);
+	}
+	// Client-builds assets are only copied when drafts are included (builds/index.html is unpublished).
+	if (includeDrafts()) {
+		eleventyConfig.addPassthroughCopy("builds.css");
+		eleventyConfig.addPassthroughCopy("builds/img");
 	}
 
 	// ---- Drafts ----

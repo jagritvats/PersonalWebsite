@@ -1,6 +1,6 @@
 {
 	"$comment": "The one copy of the profile. Generates the homepage JSON-LD, its Work, Tools, Education and Contact sections, llms.txt, resume.json and the sitemap. Where the outputs word something differently today, the value is an object: \"text\" is the shared wording and \"page\", \"llms\" or \"resume\" override it for that output. Bump \"updated\" when you change anything here.",
-	"updated": "2026-12-06",
+	"updated": "2026-12-08",
 
 	"name": "Jagrit Vats",
 	"givenName": "Jagrit",
@@ -62,7 +62,7 @@
 						},
 						{
 							"lead": "Pricing engine & latency",
-							"text": "Built the pricing rule engine, then fixed a production 504 spike (**63–82 s** median) by cutting fleet-pricing queries from **~216 to 1–3** per vehicle and halving validation passes, bringing **p95 to ~2 s**."
+							"text": "Built the pricing rule engine, then fixed an N+1 query path that cut fleet-pricing queries from **~216 to 1–3** per vehicle and halved validation passes, bringing **p95 to ~2 s**."
 						},
 						{
 							"lead": "GraalVM, CI & AI workflow",

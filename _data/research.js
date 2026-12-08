@@ -10,15 +10,12 @@
 const doi = (id) => `https://doi.org/10.5281/zenodo.${id}`;
 const gh = (repo) => `https://github.com/jagritvats/${repo}`;
 
-export default {
-	title: "Research",
-	url: "https://jagritvats.com/research/", // canonical; research.jagritvats.com is a mirror
-	description:
-		"Preprints and pre-registrations by Jagrit Vats: certified bounds in combinatorics, optimisation and quantum information, consistency failures in LLM agent memory, and blind Gaia DR4 analyses. Each one is archived on Zenodo with its code on GitHub.",
-	orcid: "0009-0007-6256-031X",
-	updated: "2026-12-06",
+// The main site (jagritvats.com) keeps only engineering research (DeltaWAL);
+// the standalone research.jagritvats.com build (RESEARCH_SITE=1, via scripts/research-site.sh)
+// includes all groups (mathematics, agent memory, and Gaia DR4 pre-registrations).
+const isResearchMirror = ["1", "true"].includes(process.env.RESEARCH_SITE);
 
-	groups: [
+const allGroups = [
 		{
 			id: "mathematics",
 			title: "Mathematics and theoretical computer science",
@@ -109,6 +106,7 @@ export default {
 		},
 		{
 			id: "agent-memory",
+			mainSite: true,
 			title: "LLM agent memory",
 			intro: "Where my backend work meets research: what asynchronous pipelines do to an agent's memory, and a small fix.",
 			entries: [
@@ -168,5 +166,16 @@ export default {
 				},
 			],
 		},
-	],
+];
+
+export default {
+	title: "Research",
+	isResearchMirror,
+	url: isResearchMirror ? "https://research.jagritvats.com/" : "https://jagritvats.com/research/",
+	description: isResearchMirror
+		? "Preprints and pre-registrations by Jagrit Vats: certified bounds in combinatorics, optimisation and quantum information, consistency failures in LLM agent memory, and blind Gaia DR4 analyses. Each one is archived on Zenodo with its code on GitHub."
+		: "Systems and LLM agent memory research by Jagrit Vats: DeltaWAL, a write-ahead log fix for read-after-write staleness and history erasure in asynchronous agent memory, archived on Zenodo with its code on GitHub.",
+	orcid: "0009-0007-6256-031X",
+	updated: "2026-12-08",
+	groups: isResearchMirror ? allGroups : allGroups.filter((g) => g.mainSite),
 };
