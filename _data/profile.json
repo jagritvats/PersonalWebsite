@@ -100,7 +100,7 @@
 						},
 						{
 							"lead": "Kubernetes, ArgoCD & PDF rendering",
-							"text": "Configured AKS deploys (Helm, **HPA/KEDA** autoscaling), built a PostSync job for the **Helm → ArgoCD** migration, and **halved service startup time** via init and probe tuning (adopted by other teams). Replaced `wkhtmltopdf` with pooled headless Chromium (**p95 2.6 s**, **0.26% errors** at 20 concurrent renders)."
+							"text": "Configured AKS deploys (Helm, **HPA/KEDA** autoscaling), built a PostSync job for the **Helm → ArgoCD** migration, and **halved service startup time** via init and probe tuning (adopted by other teams). Replaced `wkhtmltopdf` with pooled headless Chromium (**p95 2.6 s** under concurrent renders)."
 						},
 						{
 							"lead": "API gateway & resilience",
